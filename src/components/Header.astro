@@ -1,0 +1,23 @@
+---
+import Brand from './Brand.astro';
+import { navItems } from '../data/site';
+---
+
+<header class="header">
+  <div class="nav-wrap">
+    <Brand />
+    <nav aria-label="Navegación principal">
+      {
+        navItems.map(({ view, label }) => (
+          <button class:list={['nav', { active: view === 'inicio' }]} data-go={view} aria-current={view === 'inicio' ? 'page' : undefined}>
+            {label}
+          </button>
+        ))
+      }
+    </nav>
+    <button class="btn outline small" data-go="panel">Panel demo</button>
+  </div>
+</header>
+<div class="demo-bar">
+  <span class="demo-dot"></span> Modo demostración · Los perfiles, convenios y planes son ilustrativos. No hay cobros ni citas reales.
+</div>

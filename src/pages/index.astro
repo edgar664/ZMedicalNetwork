@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Modal from '../components/Modal.astro';
+import Inicio from '../components/views/Inicio.astro';
+import Especialistas from '../components/views/Especialistas.astro';
+import Beneficios from '../components/views/Beneficios.astro';
+import Empresas from '../components/views/Empresas.astro';
+import Medicos from '../components/views/Medicos.astro';
+import Panel from '../components/views/Panel.astro';
+---
+
+<Layout>
+  <Header />
+  <main>
+    <Inicio />
+    <Especialistas />
+    <Beneficios />
+    <Empresas />
+    <Medicos />
+    <Panel />
+  </main>
+  <Footer />
+  <Modal />
+</Layout>
+
+<script>
+  import '../scripts/app';
+</script>

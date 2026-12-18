@@ -1,0 +1,49 @@
+---
+import DoctorCard from '../DoctorCard.astro';
+import PageHeading from '../PageHeading.astro';
+import { doctors, specialties, hospitals, insurers } from '../../data/site';
+---
+
+<section data-view="especialistas" class="view" hidden>
+  <PageHeading eyebrow="DIRECTORIO" title="Encuentra a tu especialista">
+    Selecciona tus preferencias. Los perfiles y las aseguradoras indicadas son escenarios de prueba, no afiliaciones confirmadas.
+  </PageHeading>
+  <div class="container directory">
+    <aside class="filter-card">
+      <h3>Filtrar resultados</h3>
+      <label for="query">Nombre o especialidad</label>
+      <input id="query" placeholder="Ej. cirugía general" />
+      <label for="specFilter">Especialidad</label>
+      <select id="specFilter">
+        <option value="">Todas</option>
+        {specialties.map((s) => <option>{s.name}</option>)}
+      </select>
+      <label for="hospitalFilter">Hospital</label>
+      <select id="hospitalFilter">
+        <option value="">Todos</option>
+        {hospitals.map((h) => <option>{h}</option>)}
+      </select>
+      <label for="insurerFilter">Aseguradora (demo)</label>
+      <select id="insurerFilter">
+        <option value="">Todas</option>
+        {insurers.map((i) => <option>{i}</option>)}
+      </select>
+      <button class="btn outline full" id="resetFilters">Limpiar filtros</button>
+      <div class="notice">La plataforma no determina la indicación médica ni garantiza cobertura.</div>
+    </aside>
+    <div>
+      <div class="results-top">
+        <div id="resultCount" aria-live="polite">{doctors.length} especialistas de prueba</div>
+        <button class="subtle" id="savedToggle">Ver favoritos (0)</button>
+      </div>
+      <div id="results" class="doctor-grid directory-cards">
+        {doctors.map((d) => <DoctorCard doctor={d} />)}
+        <div class="empty" id="emptyResults" hidden>
+          <h3>No hay coincidencias</h3>
+          <p>Prueba otro filtro o consulta todos los especialistas.</p>
+          <button class="btn outline" data-reset>Restablecer búsqueda</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import Brand from './Brand.astro';
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <Brand subtitle="Z HEALTH GROUP" />
+      <p>Conectamos pacientes, especialistas y empresas.</p>
+    </div>
+    <div>
+      <strong>Explorar</strong>
+      <button data-go="especialistas">Directorio médico</button>
+      <button data-go="beneficios">Simulador de ahorro</button>
+      <button data-go="empresas">Empresas</button>
+    </div>
+    <div>
+      <strong>Información</strong>
+      <button data-modal="terms">Alcance de la demostración</button>
+      <button data-modal="privacy">Privacidad de la demo</button>
+      <button data-go="panel">Panel de negocio</button>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    © {year} Z Medical Network · Demostración conceptual privada. No ofrece consultas, cobertura ni beneficios efectivos.
+  </div>
+</footer>

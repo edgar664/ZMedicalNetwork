@@ -1,0 +1,50 @@
+---
+import CheckList from '../CheckList.astro';
+import PageHeading from '../PageHeading.astro';
+import Steps from '../Steps.astro';
+
+const plans = [
+  { pill: 'Directorio', mint: false, name: 'Perfil básico', price: '$0', text: 'Durante la fase piloto, sujeto a acreditación.', items: ['Perfil y especialidad', 'Datos profesionales', 'Contacto directo'], plan: 'Médico básico', cta: 'Simular alta', highlight: false },
+  { pill: 'Profesional', mint: true, name: 'Red Pro', price: '$750', text: 'Tarifa ilustrativa por herramientas de plataforma.', items: ['Gestión de perfil y disponibilidad', 'Información de convenios', 'Estadísticas del perfil', 'Herramientas de agenda'], plan: 'Médico Pro', cta: 'Simular membresía', highlight: true },
+  { pill: 'Pacientes', mint: false, name: 'Asistencia Plus', price: '$149', text: 'Opcional, no es cobertura ni condición para recibir atención.', items: ['Asistencia de navegación', 'Información personalizada', 'Acceso básico gratuito'], plan: 'Paciente Plus', cta: 'Simular membresía', highlight: false },
+];
+const reqs = [
+  { title: 'Credenciales', text: 'Cédula, especialidad, certificación aplicable y permisos hospitalarios.' },
+  { title: 'Convenios', text: 'Condiciones económicas escritas, vigentes y verificables; no exclusividad clínica.' },
+  { title: 'Responsabilidad', text: 'El equipo tratante gestiona expediente, consentimientos, indicación, cobro y seguimiento clínico.' },
+];
+---
+
+<section data-view="medicos" class="view" hidden>
+  <PageHeading eyebrow="PROFESIONALES DE LA SALUD" title="Forma parte de la red médica">
+    Amplía tu presencia digital y ofrece condiciones claras de atención, manteniendo tu independencia clínica.
+  </PageHeading>
+  <div class="container section-pad">
+    <div class="plans">
+      {
+        plans.map((p) => (
+          <article class:list={['panel', { 'plan-highlight': p.highlight }]}>
+            <span class:list={['pill', { mint: p.mint }]}>{p.pill}</span>
+            <h2>{p.name}</h2>
+            <span class="price">
+              {p.price}
+              <small>/mes</small>
+            </span>
+            <p>{p.text}</p>
+            <CheckList items={p.items} />
+            <button class:list={['btn', 'full', p.highlight ? 'primary' : 'outline']} data-plan={p.plan}>
+              {p.cta}
+            </button>
+          </article>
+        ))
+      }
+    </div>
+    <div class="section-head space-top">
+      <div>
+        <h2>Requisitos de incorporación</h2>
+        <p>En la fase real se comprobarán los documentos antes de publicar perfiles.</p>
+      </div>
+    </div>
+    <Steps steps={reqs} />
+  </div>
+</section>

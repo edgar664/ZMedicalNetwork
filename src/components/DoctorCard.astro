@@ -1,0 +1,29 @@
+---
+import type { Doctor } from '../data/site';
+
+interface Props {
+  doctor: Doctor;
+}
+const { doctor: d } = Astro.props;
+---
+
+<article class="doctor-card" data-doctor={d.id}>
+  <div class="doctor-top">
+    <div class={`avatar v${d.id % 3}`} aria-hidden="true">{d.initial}</div>
+    <div>
+      <h3>{d.name}</h3>
+      <p class="role">{d.spec}</p>
+    </div>
+  </div>
+  <span class="pill">Perfil ilustrativo</span>
+  <div class="doctor-details">
+    <strong>Hospital {d.hospital}</strong><br />Zona metropolitana de Guadalajara<br />Convenios por confirmar
+  </div>
+  <div class="tag-line">
+    {d.insurers.map((x) => <span class="tag">{x} · demo</span>)}
+  </div>
+  <div class="actions">
+    <button class="btn outline" data-profile={d.id}>Ver perfil</button>
+    <button class="favorite" data-fav={d.id} aria-label="Añadir a favoritos" aria-pressed="false">♡</button>
+  </div>
+</article>

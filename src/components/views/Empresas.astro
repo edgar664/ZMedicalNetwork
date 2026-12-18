@@ -1,0 +1,44 @@
+---
+import CheckList from '../CheckList.astro';
+import NumberField from '../NumberField.astro';
+import PageHeading from '../PageHeading.astro';
+import { costPerEmployee, money } from '../../lib/calc';
+
+const employees = 100;
+const fee = 3000;
+---
+
+<section data-view="empresas" class="view" hidden>
+  <PageHeading eyebrow="Z CORPORATE HEALTH" title="Beneficios médicos para tu equipo">
+    Una red complementaria para empresas y sus colaboradores. No sustituye un seguro médico.
+  </PageHeading>
+  <div class="container calc-layout section-pad">
+    <article class="panel">
+      <h2>Convenio corporativo</h2>
+      <p>Brinda acceso al directorio, información de beneficios y asistencia administrativa contratada.</p>
+      <CheckList
+        items={[
+          'Red de especialistas acreditables',
+          'Alternativas de atención y convenios',
+          'Material informativo para Recursos Humanos',
+          'Estadísticas agregadas, sin expedientes clínicos',
+          'Contacto directo con los prestadores',
+        ]}
+      />
+      <button class="btn primary" data-plan="Empresarial">Simular solicitud empresarial</button>
+    </article>
+    <article class="panel">
+      <h2>Plan empresarial piloto</h2>
+      <span class="price">{money(fee)}<small>/mes</small></span>
+      <p class="muted">Precio hipotético. Alcance adaptado al tamaño de la empresa.</p>
+      <div class="form-grid">
+        <NumberField id="employees" label="Número de colaboradores" value={employees} min={1} />
+        <NumberField id="companyFee" label="Cuota mensual propuesta" value={fee} />
+      </div>
+      <div class="saving-callout light">
+        <span>Costo mensual por colaborador</span><strong id="costPerEmployee">{money(costPerEmployee(fee, employees))}</strong>
+      </div>
+      <p class="tiny">No incluye consultas, cirugías, primas, ni gastos de hospitalización.</p>
+    </article>
+  </div>
+</section>

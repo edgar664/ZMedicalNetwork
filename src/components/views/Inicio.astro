@@ -1,0 +1,140 @@
+---
+import DoctorCard from '../DoctorCard.astro';
+import Steps from '../Steps.astro';
+import { doctors, specialties, hospitals, insurers } from '../../data/site';
+import { calcSavings, defaultSavings, money } from '../../lib/calc';
+
+const s = calcSavings(defaultSavings);
+const steps = [
+  { icon: '01', title: 'Encuentra', text: 'Filtra por especialidad, hospital y aseguradora.' },
+  { icon: '02', title: 'Compara', text: 'Revisa credenciales, opciones y beneficios vigentes.' },
+  { icon: '03', title: 'Contacta', text: 'Elige y comunica directamente con el médico.' },
+  { icon: '04', title: 'Recibe atención', text: 'El equipo asistencial verifica cobertura, documentos e indicación clínica.' },
+];
+---
+
+<section data-view="inicio" class="view active">
+  <div class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="mini-line"></span> SERVICIOS MÉDICOS · GUADALAJARA</div>
+        <h1>Tu salud.<br />Tu elección.<br /><em>Más beneficios.</em></h1>
+        <p>
+          Encuentra especialistas, consulta condiciones económicas preferenciales y elige con confianza. Tu seguro sigue siendo el
+          respaldo de tu atención.
+        </p>
+        <div class="hero-actions">
+          <button class="btn primary" data-go="especialistas">Encontrar especialista</button>
+          <button class="btn ghost" data-go="beneficios">Calcular mi ahorro</button>
+        </div>
+        <div class="hero-note">Sin contratar otro seguro. El médico decide y tú eliges.</div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-top"><span>SIMULACIÓN DE BENEFICIOS</span><span class="pill mint">Convenio ilustrativo</span></div>
+        <div class="visual-title">Tu atención puede costar menos.</div>
+        <div class="saving-grid">
+          <div class="save-cell">
+            <span>Reducción en deducible</span><strong>{money(defaultSavings.ddiscount)}<small> MXN</small></strong>
+          </div>
+          <div class="save-cell">
+            <span>Reducción en coaseguro</span><strong>{defaultSavings.cdiscount}<small> puntos porcentuales</small></strong>
+          </div>
+        </div>
+        <div class="example">
+          <div><span>Sin convenio</span><strong>{money(s.before)}</strong></div>
+          <span class="example-sep">→</span>
+          <div><span>Con convenio</span><strong class="green">{money(s.after)}</strong></div>
+        </div>
+        <div class="saving-callout"><span>Ahorro ilustrativo</span><strong>{money(s.saving)}</strong></div>
+        <p class="tiny">
+          Ejemplo con {money(defaultSavings.amount)} de gasto cubierto, deducible de {money(defaultSavings.deductible)} y coaseguro de{' '}
+          {defaultSavings.coinsurance}%. Supone una reducción de ambos conceptos; sujeto a aprobación y póliza.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container search-lift">
+    <form id="quickSearch" class="quick-search">
+      <div>
+        <label for="quickSpec">¿Qué especialista buscas?</label>
+        <select id="quickSpec">
+          <option value="">Todas las especialidades</option>
+          {specialties.map((sp) => <option>{sp.name}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="quickHospital">Hospital</label>
+        <select id="quickHospital">
+          <option value="">Todos</option>
+          {hospitals.map((h) => <option value={h}>Hospital {h}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="quickInsurer">Aseguradora</label>
+        <select id="quickInsurer">
+          <option value="">Cualquiera</option>
+          {insurers.map((i) => <option>{i}</option>)}
+        </select>
+      </div>
+      <button type="submit" class="btn primary">Buscar especialistas</button>
+    </form>
+  </div>
+
+  <div class="container section-pad">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow dark">RED MÉDICA</span>
+        <h2>Elige al especialista adecuado</h2>
+        <p>Explora las especialidades contempladas para el piloto.</p>
+      </div>
+      <button class="btn outline" data-go="especialistas">Ver directorio completo</button>
+    </div>
+    <div class="specialty-grid">
+      {
+        specialties.map((sp) => (
+          <button class="specialty" data-specialty={sp.name}>
+            <span class="spec-mark">{sp.mark}</span>
+            <span>{sp.name}</span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="section-head space-top">
+      <div>
+        <h2>Conoce a nuestra red demo</h2>
+        <p>Perfiles ficticios que muestran cómo funcionaría el directorio.</p>
+      </div>
+    </div>
+    <div class="doctor-grid">
+      {doctors.slice(0, 3).map((d) => <DoctorCard doctor={d} />)}
+    </div>
+  </div>
+
+  <div class="how">
+    <div class="container section-pad">
+      <div class="section-head">
+        <div>
+          <h2>Atención sin complicaciones</h2>
+          <p>La red te conecta. El médico y el hospital se encargan de la atención.</p>
+        </div>
+      </div>
+      <Steps steps={steps} />
+    </div>
+  </div>
+
+  <div class="container split-cta section-pad">
+    <article>
+      <span class="eyebrow dark">PARA EMPRESAS</span>
+      <h2>Un beneficio que tus colaboradores pueden usar.</h2>
+      <p>Ofrece a tu equipo acceso a la red y alternativas de atención.</p>
+      <button class="btn primary" data-go="empresas">Conocer plan empresarial</button>
+    </article>
+    <article>
+      <span class="eyebrow dark">PARA MÉDICOS</span>
+      <h2>Haz crecer tu presencia profesional.</h2>
+      <p>Incorpora tu consultorio a una red de especialistas y convenios.</p>
+      <button class="btn outline" data-go="medicos">Conocer membresía profesional</button>
+    </article>
+  </div>
+</section>

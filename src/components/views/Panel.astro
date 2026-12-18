@@ -1,0 +1,102 @@
+---
+import NumberField from '../NumberField.astro';
+import PageHeading from '../PageHeading.astro';
+import { doctors } from '../../data/site';
+import { calcRevenue, defaultRevenue as r, money } from '../../lib/calc';
+
+const rev = calcRevenue(r);
+const services = [
+  { value: 0, label: 'Ninguno (piloto actual)' },
+  { value: 350, label: 'Gestión de agenda entregada ($350)' },
+  { value: 500, label: 'Comparación administrativa documentada ($500)' },
+  { value: 650, label: 'Coordinación logística no clínica entregada ($650)' },
+];
+const units = [
+  { name: 'Z Medical Network', text: 'Directorio y herramientas de plataforma' },
+  { name: 'Z Corporate Health', text: 'Prospección y convenios empresariales' },
+  { name: 'Z Clinic', text: 'Distribución independiente de insumos autorizados' },
+  { name: 'Z Surgical Care', text: 'Futura coordinación administrativa, sin interferir en el criterio clínico' },
+];
+---
+
+<section data-view="panel" class="view" hidden>
+  <PageHeading eyebrow="Z HEALTH GROUP · ADMINISTRACIÓN" title="Panel de negocio">
+    Simulador interno de ingresos, altas y servicios. Los cambios se mantienen solo en esta sesión.
+  </PageHeading>
+  <div class="container section-pad">
+    <div class="metric-grid">
+      <div class="metric"><span>Especialistas demo</span><strong>{doctors.length}</strong></div>
+      <div class="metric"><span>Solicitudes simuladas</span><strong id="requestsNum">0</strong></div>
+      <div class="metric"><span>Altas de prueba</span><strong id="enrollNum">0</strong></div>
+      <div class="metric"><span>Ingreso bruto estimado</span><strong id="monthlyTotal">{money(rev.total)}</strong></div>
+    </div>
+    <div class="calc-layout gap-top">
+      <article class="panel">
+        <h2>Modelo de ingresos</h2>
+        <p class="muted">Cuotas propuestas, no precios validados.</p>
+        <div class="form-grid" id="revenueInputs">
+          <NumberField id="doctorCount" label="Médicos Pro" value={r.doctorCount} />
+          <NumberField id="doctorFee" label="Cuota por médico" value={r.doctorFee} />
+          <NumberField id="patientCount" label="Pacientes Plus" value={r.patientCount} />
+          <NumberField id="patientFee" label="Cuota por paciente" value={r.patientFee} />
+          <NumberField id="businessCount" label="Empresas" value={r.businessCount} />
+          <NumberField id="businessFee" label="Cuota empresarial" value={r.businessFee} />
+          <NumberField id="visitCount" label="Visitas RR. HH. remuneradas" value={r.visitCount} />
+          <NumberField id="visitFee" label="Tarifa por visita comercial" value={r.visitFee} />
+          <NumberField id="expenses" label="Gastos operativos mensuales" value={r.expenses} />
+        </div>
+        <p class="notice">No dupliques cargos por el mismo servicio. No se contabilizan comisiones por cirugías.</p>
+      </article>
+      <article class="panel">
+        <h2>Servicios por episodio</h2>
+        <p>
+          En la fase actual, el grupo médico hace la gestión y la plataforma solo conecta: no corresponde cobrar por una cirugía
+          realizada.
+        </p>
+        <label for="billableService">Servicio adicional efectivamente prestado</label>
+        <select id="billableService">
+          {services.map((s) => <option value={s.value}>{s.label}</option>)}
+        </select>
+        <label for="serviceCount">Solicitudes con entregable completado (independiente de resultado)</label>
+        <input id="serviceCount" type="number" min="0" value={r.serviceCount} />
+        <p class="notice">
+          Tarifas de ejemplo que requieren revisión jurídica y de conflictos de interés. Nunca se cobran solo por una derivación ni
+          dependen de que se opere. No deben disfrazar una comisión.
+        </p>
+        <div class="cost-table" id="revenueBreakdown">
+          {
+            rev.entries.map(([label, value]) => (
+              <div class="data-row">
+                <span>{label}</span>
+                <strong>{money(value)}</strong>
+              </div>
+            ))
+          }
+        </div>
+        <div class="saving-callout light"><span>Resultado operativo mensual</span><strong id="netTotal">{money(rev.net)}</strong></div>
+      </article>
+    </div>
+    <div class="panel gap-top">
+      <div class="row-between">
+        <h2>Actividad simulada</h2>
+        <button class="btn outline small" id="clearActivity">Reiniciar actividad</button>
+      </div>
+      <div id="activity" class="activity-list">
+        <p class="muted">Aún no hay simulaciones. Explora el directorio o prueba una membresía.</p>
+      </div>
+    </div>
+    <div class="panel gap-top">
+      <h2>Unidades del grupo</h2>
+      <div class="units">
+        {
+          units.map((u) => (
+            <div>
+              <strong>{u.name}</strong>
+              <p>{u.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

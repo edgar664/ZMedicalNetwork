@@ -1,0 +1,23 @@
+---
+interface Step {
+  title: string;
+  text: string;
+  icon?: string;
+}
+interface Props {
+  steps: Step[];
+}
+const { steps } = Astro.props;
+---
+
+<div class:list={['steps', { three: steps.length === 3 }]}>
+  {
+    steps.map((s) => (
+      <article>
+        {s.icon && <span class="step-icon">{s.icon}</span>}
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+      </article>
+    ))
+  }
+</div>

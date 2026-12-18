@@ -1,0 +1,11 @@
+---
+interface Props {
+  subtitle?: string;
+}
+const { subtitle = 'UNIDAD DE Z HEALTH GROUP' } = Astro.props;
+---
+
+<a class="brand" href="#inicio" data-go="inicio">
+  <span class="brand-mark">Z<span>+</span></span>
+  <span class="brand-name">Z MEDICAL <b>NETWORK</b><small>{subtitle}</small></span>
+</a>

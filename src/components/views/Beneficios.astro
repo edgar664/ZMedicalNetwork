@@ -1,0 +1,64 @@
+---
+import NumberField from '../NumberField.astro';
+import PageHeading from '../PageHeading.astro';
+import Steps from '../Steps.astro';
+import { calcSavings, defaultSavings as d, money } from '../../lib/calc';
+
+const s = calcSavings(d);
+const tips = [
+  { title: 'Valida la póliza', text: 'Confirma cobertura, exclusiones, tabuladores y red hospitalaria con tu aseguradora.' },
+  { title: 'Exige claridad', text: 'Solicita por escrito las condiciones, vigencia y quién financia el descuento.' },
+  { title: 'Elige libremente', text: 'La atención debe decidirse por criterios médicos y tu consentimiento, no por incentivos comerciales.' },
+];
+---
+
+<section data-view="beneficios" class="view" hidden>
+  <PageHeading eyebrow="BENEFICIOS MÉDICOS" title="¿Cuánto podrías ahorrar?">
+    Simula el impacto de un posible convenio sin modificar tu póliza real.
+  </PageHeading>
+  <div class="container calc-layout section-pad">
+    <article class="panel">
+      <h2>Datos del escenario</h2>
+      <p class="muted">Ingresa importes hipotéticos, no datos de pacientes.</p>
+      <div class="form-grid" id="savingsInputs">
+        <NumberField id="amount" label="Gasto médico cubierto (MXN)" value={d.amount} step={1000} />
+        <NumberField id="deductible" label="Deducible de tu póliza" value={d.deductible} step={1000} />
+        <NumberField id="coinsurance" label="Coaseguro original (%)" value={d.coinsurance} max={100} step={1} />
+        <NumberField id="cap" label="Tope coaseguro (0 = sin tope)" value={d.cap} step={1000} />
+        <NumberField id="ddiscount" label="Descuento del deducible (MXN)" value={d.ddiscount} step={1000} />
+        <NumberField id="cdiscount" label="Reducción de coaseguro (puntos)" value={d.cdiscount} max={100} step={1} />
+      </div>
+      <p class="notice">
+        Este cálculo supone una reducción autorizada del deducible y del porcentaje de coaseguro. Si el descuento es financiado de otra
+        manera, el cálculo cambiará.
+      </p>
+      <button class="btn outline" id="resetCalc">Restablecer ejemplo</button>
+    </article>
+    <article class="panel savings-panel">
+      <div class="eyebrow dark">RESULTADO HIPOTÉTICO</div>
+      <div class="big-saving" id="saving">{money(s.saving)}</div>
+      <p>Ahorro estimado de bolsillo</p>
+      <div class="comparison">
+        <div>
+          <div class="row-between"><span>Sin convenio</span><strong id="normalPay">{money(s.before)}</strong></div>
+          <div class="bar"><div id="normalBar" class="bar-fill original" style={`width:${s.beforePct}%`}></div></div>
+        </div>
+        <div>
+          <div class="row-between"><span>Con convenio</span><strong id="newPay">{money(s.after)}</strong></div>
+          <div class="bar"><div id="newBar" class="bar-fill discounted" style={`width:${s.afterPct}%`}></div></div>
+        </div>
+      </div>
+      <div class="cost-table">
+        <div class="data-row"><span>Deducible estimado con convenio</span><strong id="afterDed">{money(s.afterD)}</strong></div>
+        <div class="data-row">
+          <span>Coaseguro estimado con convenio (<span id="afterRate">{s.afterRate}</span>%)</span><strong id="afterCo">{money(s.afterC)}</strong>
+        </div>
+      </div>
+      <button class="btn primary full" data-go="especialistas">Consultar especialistas demo</button>
+    </article>
+  </div>
+  <div class="container section-pad compact">
+    <h2>Antes de usar un beneficio</h2>
+    <Steps steps={tips} />
+  </div>
+</section>
